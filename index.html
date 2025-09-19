@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Card Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>🃏 Memory Card Game</h1>
+  
+  <div class="controls">
+    <div class="game-info">
+      <p>⏱ Time: <span id="timer">0</span> sec</p>
+      <p>🎯 Score: <span id="score">0</span></p>
+      <p>🏆 Best: <span id="bestScore">—</span></p>
+    </div>
+
+    <div class="options">
+      <label>Difficulty:
+        <select id="difficulty">
+          <option value="easy">Easy (4x4)</option>
+          <option value="medium">Medium (6x4)</option>
+          <option value="hard">Hard (6x6)</option>
+        </select>
+      </label>
+      <button id="modeToggle">🌙 Dark Mode</button>
+    </div>
+  </div>
+
+  <div class="game-board" id="gameBoard"></div>
+
+<div class="buttons">
+  <button id="startBtn">Start Game</button>
+  <button id="restartBtn" style="display:none;">Restart Game</button>
+</div>
+
+  <!-- Win Popup -->
+  <div class="popup" id="winPopup">
+    <div class="popup-content">
+      <h2>🎉 You Won!</h2>
+      <p id="finalStats"></p>
+      <button onclick="closePopup()">Play Again</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

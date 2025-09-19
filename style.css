@@ -1,0 +1,191 @@
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+body {
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  background: #1e2a38; /* Dark blue-gray background */
+  color: #ecf0f1;
+  margin: 0;
+  padding: 20px;
+  transition: background 0.3s, color 0.3s;
+}
+
+h1 {
+  margin: 20px 0;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+/* Top controls section */
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.game-info {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.options {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+select, button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Dropdown */
+select {
+  background: #34495e;
+  color: #ecf0f1;
+  outline: none;
+}
+
+/* Mode Toggle */
+#modeToggle {
+  background: #34495e;
+  color: #ecf0f1;
+  transition: background 0.3s;
+}
+#modeToggle:hover {
+  background: #2c3e50;
+}
+
+/* Game board grid */
+.game-board {
+  display: grid;
+  justify-content: center;
+  margin: 20px auto;
+  perspective: 1000px;
+  gap: 12px;
+}
+
+/* Card design */
+.card {
+  width: 90px;
+  height: 90px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s;
+  cursor: pointer;
+}
+
+.card .front, .card .back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.card .front {
+  background: #2c3e50;
+  color: #bdc3c7;
+}
+
+.card .back {
+  background: #ffffff;
+  color: #2c3e50;
+  transform: rotateY(180deg);
+}
+
+.card.flipped {
+  transform: rotateY(180deg);
+}
+
+/* Restart Button */
+#restartBtn {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  background: #e67e22;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: background 0.3s, transform 0.2s;
+}
+#restartBtn:hover {
+  background: #d35400;
+  transform: translateY(-2px);
+}
+
+/* Popup styling */
+.popup {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.popup-content {
+  background: white;
+  color: #2c3e50;
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+
+.popup-content h2 {
+  margin-bottom: 10px;
+}
+
+.popup-content button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: #27ae60;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+.popup-content button:hover {
+  background: #219150;
+}
+
+/* Light Mode */
+body.light {
+  background: #f4f6f9;
+  color: #2c3e50;
+}
+body.light .card .front {
+  background: #bdc3c7;
+  color: #2c3e50;
+}
+body.light select, body.light #modeToggle {
+  background: #dcdde1;
+  color: #2c3e50;
+}
+.buttons {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
